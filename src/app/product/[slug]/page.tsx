@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductLengthOptions } from "@/components/ProductLengthOptions";
 import { ProductCard } from "@/components/ProductCard";
+import { BuyButton } from "@/components/BuyButton";
 import { ButtonLink } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
@@ -11,6 +12,7 @@ import {
   CATEGORIES,
   PRODUCTS,
   formatPrice,
+  getFulfillmentType,
   type ProductCategory,
 } from "@/lib/catalog";
 
@@ -41,6 +43,7 @@ export default async function ProductPage({ params }: Props) {
   ).slice(0, 3);
 
   const contactHref = `/contact?product=${encodeURIComponent(product.name)}&price=${encodeURIComponent(formatPrice(product.price))}`;
+  const fulfillment = getFulfillmentType(product.category);
 
   return (
     <div>
@@ -104,8 +107,15 @@ export default async function ProductPage({ params }: Props) {
                   to complete your piece due to high demand.
                 </p>
               ) : null}
+              {fulfillment === "dropship" ? (
+                <p className="mt-5 text-sm leading-6 text-[--muted]">
+                  Made to order and shipped to you. We fulfill through our
+                  partners—your package won&apos;t include wholesale branding.
+                </p>
+              ) : null}
               {product.lengthOptions?.length ? (
                 <ProductLengthOptions
+                  slug={product.slug}
                   options={product.lengthOptions}
                   productName={product.name}
                   basePrice={product.price}
@@ -122,14 +132,15 @@ export default async function ProductPage({ params }: Props) {
                       {formatPrice(product.price)}
                     </div>
                   </div>
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <ButtonLink href={contactHref} size="lg">
-                      Inquire / purchase
-                    </ButtonLink>
-                    <ButtonLink href="/collections" variant="secondary" size="lg">
-                      View inventory
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-start">
+                    <BuyButton slug={product.slug} className="sm:flex-1" />
+                    <ButtonLink href={contactHref} variant="secondary" size="lg">
+                      Ask a question
                     </ButtonLink>
                   </div>
+                  <p className="mt-3 text-sm text-[--muted]">
+                    Secure card checkout via Stripe.
+                  </p>
                 </>
               )}
             </Reveal>

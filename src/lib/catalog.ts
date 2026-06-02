@@ -491,11 +491,20 @@ export function isMoissaniteNavGroup(value: string): value is MoissaniteNavGroup
   return MOISSANITE_NAV_LINKS.some((link) => link.group === value);
 }
 
+export function getProductBySlug(slug: string) {
+  return PRODUCTS.find((p) => p.slug === slug);
+}
+
 export function getLengthPrice(
   product: Product,
   length: string,
 ): number {
   return product.lengthPrices?.[length] ?? product.price;
+}
+
+/** Custom G-Shocks are built in-house; jewelry is ordered from suppliers (blind ship). */
+export function getFulfillmentType(category: ProductCategory) {
+  return category === "more" ? "made_to_order" : "dropship";
 }
 
 export function formatPrice(value: number) {

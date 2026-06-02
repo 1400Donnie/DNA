@@ -2,16 +2,20 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { BuyButton } from "@/components/BuyButton";
 import { ButtonLink } from "@/components/ui/Button";
 import { formatPrice } from "@/lib/catalog";
 
 export function ProductLengthOptions({
+  slug,
   options,
   productName,
   basePrice,
   lengthPrices,
   optionsLabel = "Length",
 }: {
+  slug: string;
   options: string[];
   productName: string;
   basePrice: number;
@@ -62,14 +66,18 @@ export function ProductLengthOptions({
         </div>
       </div>
 
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href={contactHref} size="lg">
-          Inquire / purchase
-        </ButtonLink>
-        <ButtonLink href="/collections" variant="secondary" size="lg">
-          View inventory
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-start">
+        <BuyButton slug={slug} variant={selected} className="sm:flex-1" />
+        <ButtonLink href={contactHref} variant="secondary" size="lg">
+          Ask a question
         </ButtonLink>
       </div>
+      <p className="mt-3 text-sm text-[--muted]">
+        Secure checkout · made to order ·{" "}
+        <Link href="/contact" className="underline hover:text-[--fg]">
+          questions?
+        </Link>
+      </p>
     </>
   );
 }
